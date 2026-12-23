@@ -1,0 +1,20 @@
+msgid ""
+msgstr "Project-Id-Version: cmr-members 0.1.0\nContent-Type: text/plain; charset=UTF-8\nLanguage: es_ES\nPlural-Forms: nplurals=2; plural=n != 1;\n"
+
+msgid "Access restricted."
+msgstr "Acceso restringido."
+
+msgid "Administrators"
+msgstr "Administradores"
+
+msgid "All signed-in users"
+msgstr "Todos los usuarios conectados"
+
+msgid "Audience"
+msgstr "Audiencia"
+
+msgid "Members content"
+msgstr "Contenido privado"
+
+msgid "Sign in to view"
+msgstr "Accede para ver el contenido"

@@ -1,4 +1,4 @@
-# CMR Members Content
+# Members Only Shortcodes
 
 Embed separately stored members-only content in public pages.
 
@@ -8,7 +8,7 @@ Embed separately stored members-only content in public pages.
 
 Contenido privado → Añadir. Elige audiencia y publica. Copia el shortcode de la tabla, por ejemplo `[cmr_members id="123"]`. Solo el texto del elemento separado se restringe.
 
-Instala el ZIP individual desde Plugins → Añadir plugin → Subir plugin. Para usar el código fuente, copia la carpeta del plugin en `wp-content/plugins/cmr-members/`. No requiere compilación. Prueba primero en una web aislada.
+Instala el ZIP individual desde Plugins → Añadir plugin → Subir plugin. Para usar el código fuente, copia la carpeta del plugin en `wp-content/plugins/members-only-shortcodes/`. No requiere compilación. Prueba primero en una web aislada.
 
 ## Usage and limitations
 
@@ -16,7 +16,7 @@ Create a Members content item as an administrator, choose an audience and publis
 
 ## Distribución
 
-La versión 1.0.0 contiene el plugin y catálogos de español. El dominio de traducción es **cmr-members**. El ZIP instalable debe tener una única carpeta raíz con ese nombre y excluir los archivos de desarrollo de .distignore. Conserva los archivos de licencia y las traducciones. Consulta [readme.txt](readme.txt) para los requisitos y el historial.
+La versión 1.0.0 contiene el plugin y catálogos de español. El dominio de traducción es **members-only-shortcodes**. El ZIP instalable debe tener una única carpeta raíz con ese nombre y excluir los archivos de desarrollo de .distignore. Conserva los archivos de licencia y las traducciones. Consulta [readme.txt](readme.txt) para los requisitos y el historial.
 
 ## Verificación
 

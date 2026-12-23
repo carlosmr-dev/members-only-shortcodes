@@ -1,4 +1,4 @@
-=== CMR Members Content ===
+=== Members Only Shortcodes ===
 Contributors: carlosmr96
 Donate link: https://www.paypal.me/carlosmr96/5
 Tags: members, access control, roles

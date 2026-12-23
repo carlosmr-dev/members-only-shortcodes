@@ -1,6 +1,6 @@
 <?php
 /**
- * Plugin Name: CMR Members Content
+ * Plugin Name: Members Only Shortcodes
  * Description: Embed separately stored members-only content in public pages.
  * Version: 1.0.0
  * Requires at least: 6.0
@@ -9,7 +9,7 @@
  * Author URI: https://carlosmr.com
  * License: GPLv2 or later
  * License URI: https://www.gnu.org/licenses/gpl-2.0.html
- * Text Domain: cmr-members
+ * Text Domain: members-only-shortcodes
  * Domain Path: /languages
  */
 
@@ -19,14 +19,14 @@ defined( 'ABSPATH' ) || exit;
 
 add_action( 'init', static function () {
     // Bundled Spanish translations also work in standalone ZIP installs.
-    load_plugin_textdomain( 'cmr-members', false, dirname( plugin_basename( __FILE__ ) ) . '/languages' );
+    load_plugin_textdomain( 'members-only-shortcodes', false, dirname( plugin_basename( __FILE__ ) ) . '/languages' );
 }, 0 );
 
 const TYPE = 'cmr_member_text';
 
 add_action( 'init', static function () {
     register_post_type( TYPE, array(
-        'label' => __('Members content', 'cmr-members'),
+        'label' => __('Members content', 'members-only-shortcodes'),
         'public' => false, 'publicly_queryable' => false, 'show_in_rest' => false,
         'exclude_from_search' => true, 'show_ui' => true, 'rewrite' => false, 'query_var' => false,
         'menu_icon' => 'dashicons-lock', 'supports' => array( 'title', 'editor', 'revisions' ),
@@ -44,16 +44,16 @@ add_action( 'manage_cmr_member_text_posts_custom_column', static function ( $col
 }, 10, 2 );
 
 function audiences() {
-    $choices = array( 'admins' => __('Administrators', 'cmr-members'), 'all' => __('All signed-in users', 'cmr-members') );
+    $choices = array( 'admins' => __('Administrators', 'members-only-shortcodes'), 'all' => __('All signed-in users', 'members-only-shortcodes') );
     foreach ( wp_roles()->roles as $key => $role ) $choices['role_' . $key] = translate_user_role( $role['name'] );
     return $choices;
 }
 
 add_action( 'add_meta_boxes_cmr_member_text', static function () {
-    add_meta_box( 'cmr_audience', __('Audience', 'cmr-members'), static function ( $post ) {
+    add_meta_box( 'cmr_audience', __('Audience', 'members-only-shortcodes'), static function ( $post ) {
         wp_nonce_field( 'cmr_audience', 'cmr_audience_nonce' );
         $current = get_post_meta( $post->ID, '_cmr_audience', true );
-        echo '<select name="cmr_audience" aria-label="' . esc_attr( __('Audience', 'cmr-members') ) . '">';
+        echo '<select name="cmr_audience" aria-label="' . esc_attr( __('Audience', 'members-only-shortcodes') ) . '">';
         foreach ( audiences() as $key => $label ) echo '<option value="' . esc_attr( $key ) . '"' . selected( $key, $current, false ) . '>' . esc_html( $label ) . '</option>';
         echo '</select>';
     }, TYPE, 'side' );
@@ -73,9 +73,9 @@ add_shortcode( 'cmr_members', static function ( $atts ) {
     if ( ! defined( 'DONOTCACHEPAGE' ) ) define( 'DONOTCACHEPAGE', true );
     if ( ! headers_sent() ) nocache_headers();
     if ( is_feed() || ( defined( 'REST_REQUEST' ) && REST_REQUEST ) ) return '';
-    if ( ! is_user_logged_in() ) return '<a href="' . esc_url( wp_login_url( get_permalink() ) ) . '">' . esc_html( __('Sign in to view', 'cmr-members') ) . '</a>';
+    if ( ! is_user_logged_in() ) return '<a href="' . esc_url( wp_login_url( get_permalink() ) ) . '">' . esc_html( __('Sign in to view', 'members-only-shortcodes') ) . '</a>';
     $key = get_post_meta( $id, '_cmr_audience', true );
     $roles = array_map( static function ( $role ) { return 'role_' . $role; }, wp_get_current_user()->roles );
-    if ( ! current_user_can( 'manage_options' ) && 'all' !== $key && ! in_array( $key, $roles, true ) ) return esc_html( __('Access restricted.', 'cmr-members') );
+    if ( ! current_user_can( 'manage_options' ) && 'all' !== $key && ! in_array( $key, $roles, true ) ) return esc_html( __('Access restricted.', 'members-only-shortcodes') );
     return wp_kses_post( wpautop( get_post_field( 'post_content', $id, 'raw' ) ) );
 } );

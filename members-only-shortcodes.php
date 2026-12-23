@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Members Only Shortcodes
  * Description: Embed separately stored members-only content in public pages.
- * Version: 1.0.0
+ * Version: 1.0.1
  * Requires at least: 6.0
  * Requires PHP: 7.4
  * Author: Carlos Martínez Romero
@@ -18,8 +18,10 @@ namespace CarlosMR\cmr_members;
 defined( 'ABSPATH' ) || exit;
 
 add_action( 'init', static function () {
-    // Bundled Spanish translations also work in standalone ZIP installs.
-    load_plugin_textdomain( 'members-only-shortcodes', false, dirname( plugin_basename( __FILE__ ) ) . '/languages' );
+    // WordPress 6.8+ discovers Domain Path. Older standalone ZIPs need an es_ES fallback.
+    if ( version_compare( get_bloginfo( 'version' ), '6.8', '>=' ) || 'es_ES' !== determine_locale() ) return;
+    if ( is_textdomain_loaded( 'members-only-shortcodes' ) || is_readable( WP_LANG_DIR . '/plugins/members-only-shortcodes-es_ES.mo' ) ) return;
+    load_textdomain( 'members-only-shortcodes', __DIR__ . '/languages/members-only-shortcodes-es_ES.mo' );
 }, 0 );
 
 const TYPE = 'cmr_member_text';
